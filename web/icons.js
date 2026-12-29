@@ -1,0 +1,46 @@
+'use strict'
+const shapes = {
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  box:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3.5 7l8.5 5 8.5-5M12 12v10M7.5 4.5l9 5"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.5 5.5"/>',
+  refresh:'<path d="M20.5 4v6H15M3.5 20v-6H9M4 8a8.7 8.7 0 0 1 16-1l.5 3M3.5 14l.5 3a8.7 8.7 0 0 0 16-1"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M3.5 15v4q0 2 2 2h13q2 0 2-2v-4"/>',
+  keyboard:'<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 9h.2m3.8 0h.2M14 9h.2M18 9h.2M6 12h.2m3.8 0h.2M14 12h.2M18 12h.2M8 15.5h8"/>',
+  bolt:'<path d="M14 2 4 14h7l-1 8 10-13h-7z"/>',
+  branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m12-7q0 5-6 5t-6 3"/>',
+  folder:'<path d="M3 19V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4zM3 10h18"/>',
+  external:'<path d="M13 4h7v7M20 4 10 14M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
+  message:'<path d="M4 3h16q2 0 2 2v11q0 2-2 2H9l-6 4V5q0-2 1-2ZM7 9h10m-10 4h6"/>',
+  questions:'<path d="M3 19V6q0-3 3-3h12q3 0 3 3v9q0 3-3 3H8l-5 3ZM9.5 8a2.6 2.6 0 1 1 4 2.2q-1.5.8-1.5 2M12 15h.1"/>',
+  frame:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M8 9V8h8v1m-4-1v8m-2 0h4"/>',
+  spark:'<path d="M10 5q.5 7 7 8-6.5 1-7 8-1-7-8-8 7-1 8-8Zm8-3q.5 3 4 4-3.5 1-4 4-1-3-4-4 3-1 4-4ZM19 16v5m-2.5-2.5h5"/>',
+  file:'<path d="M5 3q0-1 1-1h8l5 5v14q0 1-1 1H6q-1 0-1-1ZM14 2v6h5M9 12h6m-6 4h6"/>',
+  list:'<path d="m3 6 1.5 1.5 3-3m-4.5 8L4.5 14l3-3M3 19l1.5 1.5 3-3M11 6h10m-10 6.5h10M11 19h10"/>',
+  shield:'<path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/>',
+  history:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7M12 7v5l3 2"/>',
+  eraser:'<path d="m3 14 11-11q1-1 2 0l5 5q1 1 0 2L10 21H8l-5-5q-1-1 0-2Zm5-5 7 7m-5 5h11"/>',
+  blocks:'<path d="M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zm-3-8v4m-6 4v-4h12v4"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M8 10l3 3 5-6"/>',
+  bug:'<rect x="7" y="6" width="10" height="15" rx="5"/><path d="M7 10H5L3 7m14 3h2l2-3M7 14H3m14 0h4M7 17H5l-2 3m14-3h2l2 3M9 6 7 3m8 3 2-3M12 12v9M7 11h10"/>',
+  flask:'<path d="M8 3h8m-6 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M7 15h10"/>',
+  send:'<path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/>',
+  chat:'<path d="M5 17Q-1 7 9 4q9-3 12 5t-6 11q-4 1-7-1l-5 2Zm3-5h.1m4 0h.1m4 0h.1"/>',
+  book:'<path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>',
+  settings:'<path d="M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4q0-1-1-1H5q-2 0-2 2v9q0 1 1 1h1"/>',
+  check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  good:'<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3.6h.1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  x:'<path d="m6 6 12 12m0-12L6 18"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  git:'<path d="M2 12h6m8 0h6"/><circle cx="12" cy="12" r="4"/>',
+  cloud:'<path d="M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8Z"/>',
+  cursor:'<path d="M3 7 12 2l9 5v10l-9 5-9-5ZM3 7h18L12 22V12Z" fill="currentColor" stroke-width="1"/><path d="m4 7 8 5 8-5m-8 5v9" stroke="white" stroke-width="1.3"/>',
+  matt:'<path d="M3 18V6h2l7 8 7-8h2v12h-3v-7l-6 7-6-7v7Z" fill="currentColor" stroke="none"/>'
+}
+function icon(name, size=16, cls=''){
+  return `<svg class="icon ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${shapes[name]||shapes.box}</svg>`
+}
+document.querySelectorAll('[data-icon]').forEach(e=>e.replaceWith(document.createRange().createContextualFragment(icon(e.dataset.icon))))

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' qrc:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>SkillDock</title>
+  <link href="ui.css" rel="stylesheet">
+  <script defer src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="library.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo.svg" alt="">SkillDock</div>
+    <button class="outline" data-act="new" id="newSkill"><span class="plus">＋</span>添加技能</button>
+    <div class="spacer"></div>
+    <label class="search"><span data-icon="search"></span><input id="search" placeholder="搜索技能、能力或来源" autocomplete="off"><kbd>Ctrl K</kbd><button id="clear" data-act="clear" title="清空搜索" hidden><span data-icon="x"></span></button></label>
+    <button class="outline" id="check" data-act="check" title="仅检查，不更改已安装文件"><span data-icon="refresh"></span>检查更新</button>
+    <button class="primary" id="pull" data-act="pull" title="从 GitHub 拉取并更新所有已安装且本地未改动的技能"><span data-icon="download"></span>拉取更新</button>
+  </header>
+  <section id="onboarding" hidden></section>
+  <div id="layout">
+    <aside id="sidebar"></aside>
+    <main>
+      <section id="list-head"></section>
+      <div id="localTools" hidden></div>
+      <div id="selectionBar" hidden></div>
+      <div id="columns"></div>
+      <div id="rows"></div>
+    </main>
+    <section id="inspector"></section>
+  </div>
+  <footer></footer>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body></html>
